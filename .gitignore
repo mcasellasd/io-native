@@ -1,0 +1,15 @@
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+.openai-usage.json
+.openai-usage.tmp
+.venture-os.sqlite3
+.venture-os.sqlite3-journal
+.gmail-token.json
+.gmail-token.json.tmp
+.venture-os-mcp.json
+.venture-os-mcp.json.tmp
+__pycache__/
+*.py[cod]

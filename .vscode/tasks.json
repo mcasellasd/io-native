@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Servir Venture OS localment",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/server.py"
+      ],
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "Venture OS local: http://127.0.0.1:4173/venture-os-mvp.html"
+        }
+      }
+    }
+  ]
+}

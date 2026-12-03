@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Venture OS: registre i control d'un estudi de ventures digitals.">
+  <title>Venture OS · Control Center</title>
+  <style>
+    :root{color-scheme:light;--ink:#17211e;--muted:#697772;--line:#e4e9e5;--paper:#f5f7f4;--white:#fff;--green:#1f7357;--mint:#e5f2eb;--amber:#9a6511;--amber-bg:#fff3dd;--blue:#416783;--blue-bg:#e9f1f7;--red:#a64040;--shadow:0 10px 32px rgba(22,39,31,.055)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.sidebar{background:#15231f;color:#f4f8f5;padding:25px 16px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:11px;padding:0 9px;font-weight:700;font-size:15px;letter-spacing:.01em}.mark{width:29px;height:29px;border-radius:9px;background:#a5d6b6;color:#163d2d;display:grid;place-items:center;font-size:16px}.workspace-label{padding:10px 10px 3px;color:#95aaa0;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:700}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#bfd0c7;text-align:left;padding:10px 11px;border-radius:8px;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#293b34;color:#fff}.nav .icon{width:18px;text-align:center;opacity:.9}.sidebar-bottom{margin-top:auto;border-top:1px solid #304139;padding:15px 10px 0;color:#a6b8ae;font-size:12px}.user{display:flex;align-items:center;gap:9px;margin-top:12px;color:#fff}.avatar{width:27px;height:27px;border-radius:50%;background:#c9dfce;color:#244a37;display:grid;place-items:center;font-size:11px;font-weight:700}.main{min-width:0}.topbar{height:68px;border-bottom:1px solid var(--line);background:#ffffffb8;display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:9px;align-items:center}.badge-demo{background:#f0f3ef;border:1px solid var(--line);border-radius:99px;color:#5d6b64;padding:5px 9px;font-size:11px;font-weight:650}.icon-btn,.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:8px 12px}.icon-btn{width:34px;height:34px;padding:0}.btn:hover,.icon-btn:hover{border-color:#b8c5bc}.btn-primary{background:var(--green);border-color:var(--green);color:white}.btn-primary:hover{background:#195f47;color:white}.btn-small{font-size:12px;padding:6px 9px}.content{max-width:1400px;margin:auto;padding:30px 34px 55px}.heading-row{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:23px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:750;font-size:10px}h1{font-size:27px;line-height:1.2;letter-spacing:-.035em;margin:4px 0 7px}.sub{color:var(--muted);margin:0}.heading-actions{display:flex;gap:8px;margin-top:8px}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.kpi{padding:17px 18px}.kpi-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.kpi-icon{width:29px;height:29px;border-radius:9px;background:#eef4ef;display:grid;place-items:center;color:var(--green)}.kpi-value{font-size:25px;font-weight:720;letter-spacing:-.04em;margin:8px 0 2px}.kpi-foot{font-size:11px;color:var(--muted)}.columns{grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);align-items:start}.section-card{padding:18px 19px;margin-bottom:16px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.section-title h2{font-size:15px;margin:0;letter-spacing:-.015em}.section-title p{margin:3px 0 0;color:var(--muted);font-size:11px}.link{border:0;background:transparent;color:var(--green);font-weight:650;font-size:12px}.venture-list{display:grid;gap:10px}.venture{padding:12px;border:1px solid var(--line);border-radius:9px;display:grid;grid-template-columns:minmax(0,1fr) 120px 112px 86px;gap:12px;align-items:center}.venture-name{font-weight:680;display:flex;align-items:center;gap:8px}.venture-mark{width:27px;height:27px;border-radius:8px;background:#e8f1eb;display:grid;place-items:center;color:var(--green)}.venture-desc{font-size:11px;color:var(--muted);margin:3px 0 0 35px}.small-label{font-size:10px;color:var(--muted)}.value-label{font-size:12px;font-weight:600;margin-top:2px}.status{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;padding:4px 7px;border-radius:99px;width:max-content}.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.status.discovery{color:#8b671d;background:#fbf2df}.status.pilot{color:#326c57;background:#e7f2eb}.status.blocked{color:#8d5959;background:#f8eaea}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th{text-align:left;color:var(--muted);font-size:10px;font-weight:650;padding:0 9px 9px;border-bottom:1px solid var(--line)}td{padding:11px 9px;border-bottom:1px solid #edf0ed;font-size:12px;vertical-align:top}tr:last-child td{border-bottom:0}.opp-title{font-weight:650}.opp-meta{font-size:10px;color:var(--muted);margin-top:3px}.score{font-weight:750}.score.high{color:var(--green)}.score.mid{color:var(--amber)}.approval{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #edf0ed}.approval:last-child{border-bottom:0}.approval-icon{flex:0 0 28px;width:28px;height:28px;background:var(--amber-bg);color:var(--amber);border-radius:8px;display:grid;place-items:center}.approval-main{flex:1;min-width:0}.approval-title{font-weight:650;font-size:12px}.approval-note{font-size:10px;color:var(--muted);margin:3px 0 7px}.approval-actions{display:flex;gap:6px}.quiet{color:var(--muted)}.budget-row{display:flex;justify-content:space-between;font-size:11px;margin:14px 0 6px}.progress{height:7px;background:#edf1ed;border-radius:8px;overflow:hidden}.progress span{height:100%;display:block;background:var(--green);border-radius:8px}.progress.warn span{background:#d39a3c}.footnote{font-size:10px;color:var(--muted);margin-top:12px}.metric-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{border:1px solid var(--line);border-radius:9px;padding:11px}.metric-label{font-size:10px;color:var(--muted)}.metric-value{font-size:17px;font-weight:720;margin-top:5px}.metric-target{font-size:10px;color:var(--muted)}.workflow{display:flex;align-items:center;gap:0;overflow:auto;padding:8px 2px 3px}.step{min-width:95px;text-align:center;position:relative}.step:not(:last-child):after{content:"";height:1px;background:#dfe6e0;position:absolute;top:14px;left:calc(50% + 17px);width:calc(100% - 34px)}.step-dot{width:28px;height:28px;display:grid;place-items:center;margin:auto;background:#edf1ed;border-radius:50%;position:relative;z-index:1;font-size:11px;color:var(--muted)}.step.done .step-dot{background:var(--mint);color:var(--green)}.step.current .step-dot{background:var(--green);color:white;box-shadow:0 0 0 4px #e3f0e8}.step-name{font-size:10px;margin-top:6px;color:var(--muted)}.step.current .step-name{color:var(--ink);font-weight:700}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.search{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:white;min-width:220px}.select{border:1px solid var(--line);border-radius:8px;background:white;padding:8px 10px;color:var(--ink)}.empty{text-align:center;padding:35px;color:var(--muted)}.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #edf0ed}.task:last-child{border-bottom:0}.check{margin-top:2px;accent-color:var(--green)}.task-title{font-weight:650;font-size:12px}.task-sub{font-size:10px;color:var(--muted)}.modal-backdrop{display:none;position:fixed;inset:0;background:#10201966;z-index:5;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(520px,100%);background:white;border-radius:14px;padding:22px;box-shadow:0 25px 90px #0003}.modal h2{font-size:18px;margin:0 0 5px}.modal p{font-size:12px;color:var(--muted);margin:0 0 17px}.field{display:grid;gap:5px;margin:12px 0}.field label{font-size:11px;font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:white}.field textarea{min-height:72px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{position:fixed;right:22px;bottom:22px;background:#172a22;color:white;padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:9}.notice.show{opacity:1;transform:translateY(0)}.mobile-menu{display:none}
+    @media(max-width:980px){.shell{grid-template-columns:70px 1fr}.sidebar{padding:22px 10px}.brand{justify-content:center;padding:0}.brand-text,.workspace-label,.nav .nav-text,.sidebar-bottom{display:none}.nav button{justify-content:center;padding:11px}.nav .icon{font-size:16px}.kpis{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.venture{grid-template-columns:minmax(0,1fr) 100px 100px 82px}}
+    @media(max-width:620px){.shell{display:block}.sidebar{display:none}.topbar{height:58px;padding:0 16px}.mobile-menu{display:inline-grid}.content{padding:23px 15px 40px}.heading-row{display:block}.heading-actions{margin-top:15px}.kpis{gap:9px}.kpi{padding:13px}.kpi-value{font-size:22px}.columns{display:block}.venture{grid-template-columns:minmax(0,1fr) auto;gap:8px}.venture .budget-cell{display:none}.venture .status-cell{grid-column:2;grid-row:1}.venture-desc{max-width:230px}.metric-strip{grid-template-columns:1fr 1fr}.toolbar{flex-wrap:wrap}.search{width:100%}.badge-demo{font-size:10px}.topbar{padding:0 12px}}
+
+    .conversation-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.75fr);gap:16px;align-items:start}.chat-card{display:flex;flex-direction:column;min-height:620px;overflow:hidden}.chat-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.chat-head h2{font-size:15px;margin:0}.chat-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.chat-log{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1;overflow:auto;max-height:calc(100vh - 340px);min-height:350px}.chat-message{max-width:min(760px,88%);display:flex;flex-direction:column;gap:4px}.chat-message.user{align-self:flex-end;align-items:flex-end}.chat-message.assistant{align-self:flex-start}.chat-bubble{white-space:pre-line;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8faf8;font-size:13px}.chat-message.user .chat-bubble{background:#e8f2eb;border-color:#d6e7dc}.chat-meta{font-size:10px;color:var(--muted);padding:0 4px}.chat-composer{border-top:1px solid var(--line);padding:14px 16px}.chat-composer form{display:flex;align-items:flex-end;gap:9px}.chat-composer textarea{flex:1;resize:vertical;min-height:48px;max-height:160px;border:1px solid var(--line);border-radius:9px;padding:11px;background:white}.chat-quick{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}.chat-quick button{border:1px solid var(--line);background:white;color:#40534a;border-radius:99px;padding:6px 9px;font-size:11px}.chat-quick button:hover{border-color:#9bb8a4;background:#f7faf7}.chat-context{padding:17px}.chat-context h2{font-size:14px;margin:0 0 12px}.context-item{padding:11px 0;border-top:1px solid #edf0ed}.context-item:first-of-type{border-top:0}.context-item strong{display:block;font-size:12px}.context-item span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.chat-note{font-size:10px;color:var(--muted);margin:10px 0 0}.chat-label{display:inline-flex;width:max-content;border-radius:99px;padding:3px 7px;font-size:9px;font-weight:700;color:#416783;background:var(--blue-bg)}.chat-label.proposal{color:#8b671d;background:var(--amber-bg)}
+    @media(max-width:980px){.conversation-layout{grid-template-columns:1fr}.chat-context{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}.chat-context h2,.chat-note{grid-column:1/-1}.chat-log{max-height:55vh}}
+    @media(max-width:620px){.chat-card{min-height:580px}.chat-log{padding:14px;min-height:300px;max-height:52vh}.chat-message{max-width:96%}.chat-composer{padding:11px}.chat-composer form{align-items:stretch}.chat-composer .btn{padding:8px}.chat-context{display:block}}
+  </style>
+  <style>
+    .org-chart{display:grid;justify-items:center;text-align:center}.org-node{width:min(100%,520px);padding:16px;border:1px solid var(--line);border-radius:11px;background:#fff}.org-node.operational{border-color:#a8ccb4;background:#f5faf6}.org-node-title{font-size:14px;font-weight:720}.org-node-description{font-size:11px;color:var(--muted);margin-top:5px}.org-connector{height:34px;border-left:1px solid #b9c9bd}.org-team{width:100%;padding-top:5px}.org-team-heading{font-size:12px;font-weight:700;margin:4px 0 12px}.org-manager-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}.org-manager-grid .org-node{width:auto;height:100%}.org-status{margin-top:9px}.org-limits{margin-top:15px;padding:12px;border-radius:9px;background:#f6f7f5;color:var(--muted);font-size:11px;text-align:left}.skill-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.skill-category{padding:15px;border:1px solid var(--line);border-radius:10px;background:#fff}.skill-category h3{margin:0;font-size:13px}.skill-category p{font-size:10px;color:var(--muted);margin:3px 0 11px}.skill-list{display:flex;flex-wrap:wrap;gap:7px}.skill-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:99px;padding:5px 8px;font-size:10px;color:var(--muted);background:#fafbfa}.skill-chip.operational{border-color:#b3d2bc;background:#eff7f0;color:#285d42;font-weight:700}.skill-library-note{margin-top:12px;padding:12px;border-radius:9px;background:#f6f7f5;color:var(--muted);font-size:11px}
+    .connector-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}.connector-status{font-size:11px;color:var(--muted);margin:0 0 14px}.connector-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.connector-form{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}.connector-form .field textarea{min-height:80px}.connector-note{padding:11px;border-radius:8px;background:#f6f7f5;color:var(--muted);font-size:10px;margin-top:12px}.connector-item{border-top:1px solid var(--line);padding:12px 0}.connector-item:first-child{border-top:0}.connector-item h3{font-size:12px;margin:0 0 4px;overflow-wrap:anywhere}.connector-item p{font-size:10px;color:var(--muted);margin:4px 0}.connector-item pre{font:10px/1.5 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;background:#f7f8f6;padding:9px;border-radius:7px}.connector-tool{border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:10px}.connector-tool h4{font-size:11px;margin:0}.connector-tool textarea{width:100%;min-height:58px;border:1px solid var(--line);border-radius:7px;padding:8px;margin:6px 0;font:11px/1.5 ui-monospace,SFMono-Regular,monospace}.connector-message{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f8f6;padding:10px;border-radius:7px;font-size:11px}.connector-empty{font-size:11px;color:var(--muted);padding:12px 0}.connector-warning{color:var(--amber);font-size:10px}
+    @media(max-width:980px){.org-manager-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:980px){.connector-grid{grid-template-columns:1fr}}
+    @media(max-width:620px){.org-manager-grid,.skill-catalog{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="mark">V</div><span class="brand-text">Venture OS</span></div>
+    <div><div class="workspace-label">Estudi</div><nav class="nav" aria-label="Navegació principal">
+      <button class="active" data-view="overview"><span class="icon">▦</span><span class="nav-text">Control Center</span></button>
+      <button data-view="conversation"><span class="icon">◌</span><span class="nav-text">Conversa</span></button>
+      <button data-view="ventures"><span class="icon">◈</span><span class="nav-text">Ventures</span></button>
+      <button data-view="decisions"><span class="icon">☷</span><span class="nav-text">Decisions</span></button>
+      <button data-view="opportunities"><span class="icon">⌕</span><span class="nav-text">Oportunitats</span></button>
+      <button data-view="workflows"><span class="icon">↻</span><span class="nav-text">Workflows</span></button>
+      <button data-view="finance"><span class="icon">€</span><span class="nav-text">Pressupostos</span></button>
+      <button data-view="skills"><span class="icon">✳</span><span class="nav-text">Agents &amp; skills</span></button>
+      <button data-view="connections"><span class="icon">⛓</span><span class="nav-text">Connectors</span></button>
+    </nav></div>
+    <div class="sidebar-bottom">Mode de treball<br><strong style="color:#e8f2eb">Local · MVP</strong><div class="user"><span class="avatar">MC</span><span>Marc · propietari</span></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb"><button class="icon-btn mobile-menu" aria-label="Obrir menú">☰</button> <span id="crumb">Estudi / Control Center</span></div><div class="top-actions"><span class="badge-demo">CARTERA DE DEMOSTRACIÓ</span><button class="icon-btn" id="helpBtn" title="Informació">?</button></div></header>
+    <div class="content">
+      <section class="view active" id="view-overview">
+        <div class="heading-row"><div><div class="eyebrow">AI Venture Studio</div><h1>Control Center</h1><p class="sub">Una vista clara del que estem explorant, construint i mesurant.</p></div><div class="heading-actions"><button class="btn" data-go="opportunities">＋ Nova oportunitat</button><button class="btn btn-primary" data-go="ventures">＋ Nova venture</button></div></div>
+        <div class="grid kpis">
+          <div class="card kpi"><div class="kpi-head"><span>Ventures</span><span class="kpi-icon">◈</span></div><div class="kpi-value" id="kpiVentures">3</div><div class="kpi-foot">en registre · totes en exploració</div></div>
+          <div class="card kpi"><div class="kpi-head"><span>Oportunitats obertes</span><span class="kpi-icon">⌕</span></div><div class="kpi-value" id="kpiOpps">4</div><div class="kpi-foot">amb evidència per revisar</div></div>
+          <div class="card kpi"><div class="kpi-head"><span>Cost de cartera · demo</span><span class="kpi-icon">€</span></div><div class="kpi-value">0 €</div><div class="kpi-foot">OpenAI es comptabilitza per execució, no aquí</div></div>
+          <div class="card kpi"><div class="kpi-head"><span>Aprovacions</span><span class="kpi-icon" style="background:var(--amber-bg);color:var(--amber)">⌛</span></div><div class="kpi-value" id="kpiApprovals">2</div><div class="kpi-foot">accions en espera humana</div></div>
+        </div>
+        <div class="grid columns">
+          <div>
+            <div class="card section-card"><div class="section-title"><div><h2>Portafolis de ventures</h2><p>Hipòtesis inicials · encara sense validació de mercat</p></div><button class="link" data-go="ventures">Veure registre →</button></div><div class="venture-list" id="overviewVentures"></div></div>
+            <div class="card section-card"><div class="section-title"><div><h2>Pipeline d’oportunitats</h2><p>La puntuació orienta la conversa; no substitueix l’evidència.</p></div><button class="link" data-go="opportunities">Obrir pipeline →</button></div><div class="table-wrap"><table><thead><tr><th>Oportunitat</th><th>Àrea</th><th>Senyal</th><th>Estat</th></tr></thead><tbody id="overviewOpps"></tbody></table></div></div>
+            <div class="card section-card"><div class="section-title"><div><h2>Workflow actiu</h2><p>Pilot de producció audiovisual original · procés guiat</p></div><span class="status pilot">Preparació</span></div><div class="workflow"><div class="step done"><div class="step-dot">✓</div><div class="step-name">Brief</div></div><div class="step current"><div class="step-dot">2</div><div class="step-name">Guió</div></div><div class="step"><div class="step-dot">3</div><div class="step-name">Revisió</div></div><div class="step"><div class="step-dot">4</div><div class="step-name">Producció</div></div><div class="step"><div class="step-dot">5</div><div class="step-name">Aprovació</div></div><div class="step"><div class="step-dot">6</div><div class="step-name">Publicació</div></div></div></div>
+          </div>
+          <div>
+            <div class="card section-card"><div class="section-title"><div><h2>Aprovacions pendents</h2><p>Cap acció es llança sense autorització.</p></div><span class="status discovery" id="approvalCount">2 pendents</span></div><div id="approvalList"></div></div>
+            <div class="card section-card"><div class="section-title"><div><h2>Pressupost mensual</h2><p>Límits orientatius per al prototip.</p></div><button class="link" data-go="finance">Detall →</button></div><div id="budgetList"></div><div class="footnote">Sense pressupost aprovat, el límit d’execució és 0 €.</div></div>
+            <div class="card section-card"><div class="section-title"><div><h2>Mètriques inicials</h2><p>Objectius de validació, encara sense dades reals.</p></div></div><div class="metric-strip"><div class="metric"><div class="metric-label">Entrevistes</div><div class="metric-value">0 / 5</div><div class="metric-target">descoberta</div></div><div class="metric"><div class="metric-label">Peça original</div><div class="metric-value">0 / 1</div><div class="metric-target">AI Media</div></div><div class="metric"><div class="metric-label">Cost per peça</div><div class="metric-value">—</div><div class="metric-target">pendent de mesurar</div></div></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-conversation">
+        <div class="heading-row"><div><div class="eyebrow">Venture Director · Venture Operator</div><h1>Conversa</h1><p class="sub">Un espai assistit per prioritzar, preparar workflows i registrar decisions.</p></div><span class="badge-demo" id="apiMode">MODE LOCAL · DEMOSTRACIÓ</span></div>
+        <div class="conversation-layout">
+          <div class="card chat-card">
+            <div class="chat-head"><div><h2>Assistent de Venture OS</h2><p id="apiStatusText">La conversa no està connectada a cap model.</p></div><span class="status pilot">Assistit</span></div>
+            <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversació"></div>
+            <div class="chat-composer">
+              <div class="chat-quick" aria-label="Suggeriments"><button type="button" data-prompt="Quin és el següent pas concret?">Quin és el següent pas?</button><button type="button" data-prompt="Revisa AI Legal i proposa el pas següent.">Revisa AI Legal</button><button type="button" data-prompt="Resumeix l'estat dels tres pilots.">Estat dels pilots</button></div>
+              <form id="chatForm"><textarea id="chatInput" maxlength="4000" aria-label="Escriu un missatge" placeholder="Què vols treballar avui?" required></textarea><button class="btn btn-primary" type="submit">Enviar</button></form>
+              <p class="chat-note" id="chatNote">Les converses es desen només en aquest navegador. Les respostes són demostratives fins que s’habiliti l’API.</p>
+            </div>
+          </div>
+          <aside class="card chat-context"><h2>Context de treball</h2>
+            <div class="context-item"><strong>AI Media · primer pilot de producció</strong><span>Producció audiovisual original. Actius concrets encara no identificats.</span></div>
+            <div class="context-item"><strong>AI Legal · alerta gratuïta</strong><span>Revisar el sistema existent sense modificar-lo i validar la proposta amb un grup petit d’advocats.</span></div>
+            <div class="context-item"><strong>AI Forensics · pendent d’identificar</strong><span>No inspeccionar fins que s’indiqui el repositori o la carpeta.</span></div>
+            <div class="context-item"><strong>Aprovació humana</strong><span>Despeses, publicacions, missatges externs, dades sensibles i decisions estratègiques.</span></div>
+          </aside>
+        </div>
+      </section>
+      <section class="view" id="view-ventures"><div class="heading-row"><div><div class="eyebrow">Cartera</div><h1>Ventures</h1><p class="sub">Registre d’iniciatives, hipòtesis i actius vinculats.</p></div><div class="heading-actions"><button class="btn btn-primary" id="newVenture">＋ Nova venture</button></div></div><div class="card section-card"><div class="section-title"><div><h2>Registre</h2><p>Les tres línies són hipòtesis; no s’hi atribueix tracció.</p></div></div><div class="venture-list" id="ventureList"></div></div><div class="card section-card"><div class="section-title"><div><h2>AI Legal · alerta gratuïta</h2><span class="badge-demo">SENSE MONETITZACIÓ DIRECTA</span></div></div><p class="quiet">Públic inicial: advocats andorrans. Objectiu: oferir informació normativa útil i fiable, guanyar visibilitat professional i demostrar capacitat. Possibles feines o col·laboracions són un resultat posterior, no una promesa. Prioritat: fonts oficials, qualitat, correccions transparents i feedback voluntari.</p><div class="metric-strip"><div class="metric"><div class="metric-label">Rellevància percebuda</div><div class="metric-value">—</div><div class="metric-target">mesurar al pilot</div></div><div class="metric"><div class="metric-label">Correccions necessàries</div><div class="metric-value">—</div><div class="metric-target">revisar cada edició</div></div><div class="metric"><div class="metric-label">Converses professionals</div><div class="metric-value">—</div><div class="metric-target">registrar qualitativament</div></div></div><div class="footnote">Següent pas: revisar el sistema d’alertes existent sense modificar-lo i provar la proposta amb un grup petit d’advocats.</div></div><div class="card section-card"><div class="section-title"><div><h2>Principi de cartera</h2></div></div><p class="quiet">Compartim infraestructura, criteris d’aprovació i skills. Cada venture conserva la seva hipòtesi, pressupost, evidència i mètriques. Inicialment són projectes o unitats de negoci, no societats separades.</p></div></section>
+      <section class="view" id="view-decisions"><div class="heading-row"><div><div class="eyebrow">Memòria local</div><h1>Decisions i evidències</h1><p class="sub">Registre cronològic per distingir context, dades, hipòtesis i decisions humanes.</p></div><div class="heading-actions"><button class="btn" id="exportBackup">Descarregar còpia</button><button class="btn" id="importBackupButton">Restaurar còpia</button><input id="importBackup" type="file" accept=".json,application/json" hidden><button class="btn btn-primary" id="newDecision">＋ Registrar entrada</button></div></div><div class="card section-card"><div class="section-title"><div><h2>Historial</h2><p>Les entrades s’afegeixen al navegador i no s’editen ni s’esborren des d’aquesta vista.</p></div></div><div id="decisionList"></div><p class="footnote">La còpia inclou les dades del navegador. L’historial dels workflows es desa separadament al servidor local i no s’inclou. Restaurar-la substituirà les dades actuals del navegador. Els fitxers no s’envien fora del dispositiu.</p></div></section>
+      <section class="view" id="view-opportunities"><div class="heading-row"><div><div class="eyebrow">Descoberta</div><h1>Oportunitats</h1><p class="sub">Pipeline d’idees amb senyals, incerteses i experiments següents.</p></div><div class="heading-actions"><button class="btn btn-primary" id="newOpportunity">＋ Nova oportunitat</button></div></div><div class="toolbar"><input class="search" id="oppSearch" placeholder="Cerca oportunitats…"><select class="select" id="oppFilter"><option value="Totes">Totes les àrees</option><option>AI Media</option><option>AI Legal</option><option>AI Forensics</option></select></div><div class="card section-card"><div class="table-wrap"><table><thead><tr><th>Oportunitat</th><th>Venture</th><th>Puntuació</th><th>Evidència</th><th>Pròxim experiment</th><th>Estat</th><th>Accions</th></tr></thead><tbody id="opportunityTable"></tbody></table></div></div><p class="footnote">Les dades marcades amb “exemple” són registres demostratius, no investigació de mercat.</p></section>
+      <section class="view" id="view-workflows">
+        <div class="heading-row"><div><div class="eyebrow">Operacions · execució real</div><h1>Validar una oportunitat</h1><p class="sub">AI COO delega al Venture Manager, que aplica la skill business-validation. El resultat i cada execució es desen localment.</p></div></div>
+        <form class="card section-card" id="validationForm">
+          <div class="field"><label for="validationTitle">Oportunitat</label><input id="validationTitle" name="title" maxlength="180" placeholder="Quin producte o negoci vols validar?" required></div>
+          <div class="field"><label for="validationProblem">Problema / necessitat</label><textarea id="validationProblem" name="problem" maxlength="1200" placeholder="Quin problema concret resol?" required></textarea></div>
+          <div class="field"><label for="validationCustomer">Client objectiu</label><input id="validationCustomer" name="target_customer" maxlength="500" placeholder="Per a qui?" required></div>
+          <div class="field"><label for="validationEvidence">Notes d’evidència i fonts (opcional)</label><textarea id="validationEvidence" name="source_notes" maxlength="1500" placeholder="Enganxa dades o extractes rellevants. Un enllaç sol no es consultarà ni verificarà."></textarea></div>
+          <div class="field"><label for="validationSuccess">Criteri d’èxit (opcional)</label><input id="validationSuccess" name="success_criterion" maxlength="500" placeholder="Quin resultat et faria continuar?"></div>
+          <p class="footnote" id="workflowStatus">Comprovant servidor, pressupost i agents…</p>
+          <button class="btn btn-primary" id="runValidation" type="submit" disabled>Executar validació</button>
+        </form>
+        <div class="card section-card"><div class="section-title"><div><h2>Execucions desades</h2><p>Historial local persistent al servidor, no en dades fictícies del navegador.</p></div></div><div id="workflowRuns"><div class="empty">Carregant registre local…</div></div></div>
+        <p class="footnote">En executar-se, s’envia a OpenAI només aquest brief i les notes aportades; es fan dues crides de model i se’n reserva l’estimació conjunta al pressupost mensual. No s’envien l’historial del xat ni altres registres locals. No hi ha recerca web automàtica: el material aportat per l’usuari no es considera verificat independentment. No hi introdueixis dades sensibles.</p>
+      </section>
+      <section class="view" id="view-finance"><div class="heading-row"><div><div class="eyebrow">Control</div><h1>Pressupostos i costos</h1><p class="sub">Les xifres de cartera són de demostració; els costos OpenAI es mostren per execució i no s’imputen a una venture.</p></div><div class="heading-actions"><button class="btn" id="newCost">＋ Registrar cost</button><button class="btn btn-primary" id="editBudget">Editar topalls</button></div></div><div class="grid kpis"><div class="card kpi"><div class="kpi-head">Despesa de cartera · demo</div><div class="kpi-value">0,00 €</div><div class="kpi-foot">No inclou costos d’OpenAI</div></div><div class="card kpi"><div class="kpi-head">Topall proposat</div><div class="kpi-value" id="totalBudget">180 €</div><div class="kpi-foot">mensual · pendent d’aprovació</div></div><div class="card kpi"><div class="kpi-head">Costos externs importats</div><div class="kpi-value">0</div><div class="kpi-foot">Facturació no sincronitzada</div></div><div class="card kpi"><div class="kpi-head">Aprovacions de despesa</div><div class="kpi-value" id="financeApprovalCount">1</div><div class="kpi-foot">pendents de decisió</div></div></div><div class="grid columns"><div class="card section-card"><div class="section-title"><div><h2>Topalls mensuals proposats</h2><p>0 € disponible fins que l’usuari els aprovi.</p></div></div><div id="financeBudgets"></div></div><div class="card section-card"><div class="section-title"><div><h2>Moviments de cartera</h2></div></div><div class="empty">No hi ha moviments de venture registrats. Consulta el cost per execució a Workflows.</div></div></div></section>
+      <section class="view" id="view-skills">
+        <div class="heading-row"><div><div class="eyebrow">Organització i capacitats</div><h1>Agents &amp; skills</h1><p class="sub">Organigrama objectiu amb l’estat real d’implementació de cada perfil i skill.</p></div></div>
+        <div class="card section-card">
+          <div class="section-title"><div><h2>Organigrama d’agents</h2><p>Els perfils s’activen per workflow; no són processos permanents en segon pla.</p></div></div>
+          <div class="org-chart" aria-label="Organigrama dels agents">
+            <article class="org-node"><div class="org-node-title">CEO · Direcció humana</div><div class="org-node-description">Estratègia, capital, aprovacions i decisions finals.</div><span class="status pilot org-status">CONTROL HUMÀ</span></article>
+            <div class="org-connector" aria-hidden="true"></div>
+            <article class="org-node operational"><div class="org-node-title">AI COO · Orquestrador central</div><div class="org-node-description">Coordina els workflows i delega missions segons el perfil necessari.</div><span class="status pilot org-status">OPERATIU · workflow de validació</span></article>
+            <div class="org-connector" aria-hidden="true"></div>
+            <div class="org-team">
+              <div class="org-team-heading">Agents especialitzats sota coordinació del COO</div>
+              <div class="org-manager-grid">
+                <article class="org-node operational"><div class="org-node-title">Venture Manager</div><div class="org-node-description">Oportunitats, hipòtesis i experiments de validació.</div><span class="status pilot org-status">OPERATIU · business-validation</span></article>
+                <article class="org-node"><div class="org-node-title">Product Manager</div><div class="org-node-description">Disseny i desenvolupament de productes digitals.</div><span class="status discovery org-status">PLANIFICAT · perfil no implementat</span></article>
+                <article class="org-node"><div class="org-node-title">Growth Manager</div><div class="org-node-description">Audiència, captació, màrqueting i vendes.</div><span class="status discovery org-status">PLANIFICAT · perfil no implementat</span></article>
+                <article class="org-node"><div class="org-node-title">Operations Manager</div><div class="org-node-description">Processos, costos, ingressos i eficiència operativa.</div><span class="status discovery org-status">PLANIFICAT · perfil no implementat</span></article>
+                <article class="org-node"><div class="org-node-title">Research Manager</div><div class="org-node-description">Recerca de mercats, dades i tecnologies.</div><span class="status discovery org-status">PLANIFICAT · perfil no implementat</span></article>
+                <article class="org-node"><div class="org-node-title">Quality Manager</div><div class="org-node-description">Qualitat, seguretat, drets, privacitat i compliment.</div><span class="status discovery org-status">PLANIFICAT · perfil no implementat</span></article>
+              </div>
+            </div>
+          </div>
+          <div class="org-limits"><strong>Subagents temporals:</strong> encara no implementats. En aquesta primera versió el COO i el Venture Manager són configuracions especialitzades executades seqüencialment dins del workflow; no s’hi creen subagents dinàmics.</div>
+        </div>
+        <div class="card section-card">
+          <div class="section-title"><div><h2>Biblioteca central de skills</h2><p>Només business-validation és executable actualment; la resta són capacitats proposades, no integracions actives.</p></div></div>
+          <div class="skill-catalog">
+            <article class="skill-category"><h3>Business · Venture Manager</h3><p>Una skill operativa; quatre planificades.</p><div class="skill-list"><span class="skill-chip">market-research · planificada</span><span class="skill-chip">competitor-analysis · planificada</span><span class="skill-chip operational">business-validation · operativa</span><span class="skill-chip">pricing-strategy · planificada</span><span class="skill-chip">business-model · planificada</span></div></article>
+            <article class="skill-category"><h3>Development · Product Manager</h3><p>Cap d’aquestes skills està implementada.</p><div class="skill-list"><span class="skill-chip">frontend-development</span><span class="skill-chip">backend-development</span><span class="skill-chip">database-design</span><span class="skill-chip">testing</span><span class="skill-chip">deployment</span></div></article>
+            <article class="skill-category"><h3>Media · Growth Manager</h3><p>Cap d’aquestes skills està implementada.</p><div class="skill-list"><span class="skill-chip">trend-detection</span><span class="skill-chip">script-writing</span><span class="skill-chip">video-generation</span><span class="skill-chip">voice-generation</span><span class="skill-chip">video-editing</span><span class="skill-chip">thumbnail-design</span></div></article>
+            <article class="skill-category"><h3>Marketing · Growth Manager</h3><p>Cap d’aquestes skills està implementada.</p><div class="skill-list"><span class="skill-chip">seo-analysis</span><span class="skill-chip">copywriting</span><span class="skill-chip">email-marketing</span><span class="skill-chip">social-publishing</span><span class="skill-chip">conversion-analysis</span></div></article>
+            <article class="skill-category"><h3>Research · Research Manager</h3><p>Cap d’aquestes skills està implementada.</p><div class="skill-list"><span class="skill-chip">web-research</span><span class="skill-chip">source-verification</span><span class="skill-chip">data-extraction</span><span class="skill-chip">rag-retrieval</span><span class="skill-chip">report-generation</span></div></article>
+            <article class="skill-category"><h3>Legal &amp; Forensics · Research / Quality</h3><p>Cap d’aquestes skills està implementada.</p><div class="skill-list"><span class="skill-chip">legal-research</span><span class="skill-chip">regulatory-monitoring</span><span class="skill-chip">document-analysis</span><span class="skill-chip">metadata-extraction</span><span class="skill-chip">evidence-integrity</span></div></article>
+            <article class="skill-category"><h3>Finance · Operations Manager</h3><p>Cap d’aquestes skills està implementada.</p><div class="skill-list"><span class="skill-chip">cost-analysis</span><span class="skill-chip">revenue-analysis</span><span class="skill-chip">profitability-analysis</span><span class="skill-chip">budget-control</span></div></article>
+            <article class="skill-category"><h3>Quality &amp; Security · Quality Manager</h3><p>Cap d’aquestes skills està implementada.</p><div class="skill-list"><span class="skill-chip">fact-checking</span><span class="skill-chip">code-review</span><span class="skill-chip">security-audit</span><span class="skill-chip">copyright-review</span><span class="skill-chip">privacy-review</span></div></article>
+          </div>
+          <div class="skill-library-note">Les skills són protocols reutilitzables, no eines ni agents. La skill operativa està definida a <code>skills/business/business-validation/SKILL.md</code>. Els resultats són recomanacions i necessiten revisió humana.</div>
+        </div>
+      </section>
+      <section class="view" id="view-connections">
+        <div class="heading-row"><div><div class="eyebrow">Integracions locals</div><h1>Connectors</h1><p class="sub">Afegeix serveis i decideix manualment quan les dades es consulten o s’envien.</p></div><div class="heading-actions"><button class="btn" id="refreshConnections">Actualitzar estat</button></div></div>
+        <div class="connector-grid">
+          <div class="card section-card">
+            <div class="section-title"><div><h2>Gmail</h2><p>OAuth amb permisos de lectura i creació d’esborranys.</p></div><span class="status discovery" id="gmailConnectionBadge">Desconnectat</span></div>
+            <p class="connector-status" id="gmailConnectionStatus">Comprovant configuració local…</p>
+            <div class="connector-actions"><button class="btn btn-primary" id="gmailConnect">Connectar amb Google</button><button class="btn" id="gmailDisconnect" hidden>Desconnectar i revocar</button></div>
+            <div class="connector-note">Venture OS no envia correus. L’abast OAuth <code>gmail.compose</code> també concedeix tècnicament permís d’enviament, però l’aplicació només crea esborranys; tu els envies manualment des de Gmail. Les cerques i lectures requereixen confirmació, es mostren només localment i no s’envien a OpenAI. El token queda al servidor local amb permisos restringits.</div>
+            <div id="gmailWorkspace" hidden>
+              <form class="connector-form" id="gmailSearchForm">
+                <h3>Cercar correu</h3>
+                <div class="field"><label for="gmailQuery">Consulta Gmail</label><input id="gmailQuery" name="query" maxlength="300" placeholder="p. ex. from:exemple@domini.com newer_than:30d" required></div>
+                <button class="btn btn-primary" type="submit">Cercar (màxim 10)</button>
+              </form>
+              <div id="gmailSearchResults" class="connector-empty">Encara no s’ha consultat cap missatge.</div>
+              <div class="connector-form">
+                <form id="gmailDraftForm">
+                  <h3>Preparar esborrany</h3>
+                  <div class="field"><label for="gmailRecipient">Destinatari</label><input id="gmailRecipient" name="recipient" type="email" maxlength="500" required></div>
+                  <div class="field"><label for="gmailSubject">Assumpte</label><input id="gmailSubject" name="subject" maxlength="200" required></div>
+                  <div class="field"><label for="gmailBody">Cos del missatge</label><textarea id="gmailBody" name="body" maxlength="10000" required></textarea></div>
+                  <button class="btn" type="submit">Crear esborrany a Gmail</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="card section-card">
+            <div class="section-title"><div><h2>Servidors MCP remots</h2><p>Streamable HTTP · HTTPS públic · auth opcional Bearer</p></div></div>
+            <form id="mcpServerForm">
+              <div class="field"><label for="mcpName">Nom del servidor</label><input id="mcpName" name="name" maxlength="80" placeholder="p. ex. Drive MCP" required></div>
+              <div class="field"><label for="mcpUrl">URL de l’endpoint</label><input id="mcpUrl" name="url" type="url" maxlength="2048" placeholder="https://servei.example/mcp" required></div>
+              <div class="field"><label for="mcpBearer">Bearer token (opcional)</label><input id="mcpBearer" name="bearer_token" type="password" maxlength="4096" autocomplete="off"></div>
+              <button class="btn btn-primary" type="submit">Desar servidor MCP</button>
+            </form>
+            <div class="connector-note">Només s’admet HTTPS amb adreces públiques; es bloquegen IP privades i locals. Es desa un Bearer token estàtic, si cal, en un fitxer local amb permisos 0600; no al navegador ni al repositori. No s’executa cap eina automàticament: cada crida requereix confirmació. OAuth delegat/renovació automàtica per a MCP encara no està implementat.</div>
+            <div id="mcpServerList" class="connector-empty">Carregant servidors MCP…</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true"><div class="modal" id="modal"></div></div><div class="notice" id="notice" role="status"></div>
+<script>
+(() => {
+  const demoKey='venture-os-demo-v1';
+  const initial={ventures:[
+    {name:'AI Media',icon:'▶',area:'Media',desc:'Producció audiovisual original · pilot per definir',stage:'Pilot',budget:60,used:0,tag:'Pilot planificat',link:'Cap canal ni eina de producció confirmats.'},
+    {name:'AI Legal',icon:'§',area:'Legal',desc:'Alertes gratuïtes per a advocats andorrans · visibilitat professional',stage:'Exploració',budget:70,used:0,tag:'Pilot per validar',link:'Sistema força desenvolupat segons l’usuari; revisar sense modificar.'},
+    {name:'AI Forensics',icon:'◉',area:'Forensics',desc:'Productització d’un toolkit forense existent',stage:'Exploració',budget:50,used:0,tag:'Toolkit per localitzar',link:'Repositori o carpeta pendent d’identificar.'}
+  ],opportunities:[
+    {title:'Sèrie curta d’històries originals',area:'AI Media',score:72,evidence:'Exemple · hipòtesi',next:'Definir nínxol i provar 3 briefs',status:'Exploració'},
+    {title:'Alertes gratuïtes per a advocats andorrans',area:'AI Legal',score:78,evidence:'Sistema força desenvolupat segons l’usuari',next:'Revisar el sistema i provar interès amb advocats',status:'Validació'},
+    {title:'Resum jurídic traçable amb fonts',area:'AI Legal',score:66,evidence:'Actius previs per revisar',next:'Prova sintètica amb una norma',status:'Exploració'},
+    {title:'Toolkit forense com a producte digital',area:'AI Forensics',score:59,evidence:'Toolkit no identificat',next:'Localitzar actiu i inventariar',status:'Pendent d’actiu'}
+  ],approvals:[
+    {title:'Aprovar topalls mensuals proposats',note:'60 € Media · 70 € Legal · 50 € Forensics · total 180 €',kind:'pressupost',status:'pending'},
+    {title:'Autoritzar el guió de la primera peça',note:'Revisió humana d’originalitat i drets abans de producció.',kind:'publicació',status:'pending'}
+  ],tasks:[
+    {title:'Definir públic i promesa de la peça',sub:'Brief · abans de redactar el guió',done:true},
+    {title:'Preparar primer guió original',sub:'Esborrany local · sense generació externa',done:false},
+    {title:'Revisar fonts, drets i claims',sub:'Aprovació humana requerida',done:false},
+    {title:'Registrar temps i cost de producció',sub:'Cost real només quan hi hagi despesa',done:false},
+    {title:'Autoritzar publicació manual',sub:'No hi ha canal connectat',done:false}
+  ],decisions:[],costs:[],budgetApproved:false,workflowRuns:0};
+  let state;try{state=JSON.parse(localStorage.getItem(demoKey))||initial}catch{state=initial}
+  state.decisions ||= [];
+  state.chat ||= [{role:'assistant',label:'Context acordat',text:'Hola, Marc. Soc la interfície assistida de Venture OS. Puc ajudar a prioritzar, preparar el següent pas d’una venture i deixar decisions registrades.\n\nLes respostes d’aquesta demostració són locals i orientatives; no estic connectat a cap model ni puc contactar tercers, publicar o generar despeses.'}];
+  // Keep the user's local records while refreshing only the untouched Legal demo seed.
+  const legal=state.ventures?.find(v=>v.name==='AI Legal');
+  if(legal&&legal.desc==='RAG i alertes normatives andorranes'){
+    legal.desc='Alertes gratuïtes per a advocats andorrans · visibilitat professional';
+    legal.tag='Pilot per validar';
+    legal.link='Sistema força desenvolupat segons l’usuari; revisar sense modificar.';
+  }
+  const oldAlert=state.opportunities?.find(o=>o.title==='Alertes de canvis normatius andorrans');
+  if(oldAlert){oldAlert.title='Alertes gratuïtes per a advocats andorrans';oldAlert.evidence='Sistema força desenvolupat segons l’usuari';oldAlert.next='Revisar el sistema i provar interès amb advocats'}
+  const save=()=>localStorage.setItem(demoKey,JSON.stringify(state));
+  const isRecord=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+  function isBackupState(data){
+    return isRecord(data)&&
+      ['ventures','opportunities','approvals','tasks','decisions','costs','chat'].every(key=>Array.isArray(data[key]))&&
+      data.ventures.every(v=>isRecord(v)&&typeof v.name==='string'&&Number.isFinite(v.budget)&&Number.isFinite(v.used||0))&&
+      data.opportunities.every(o=>isRecord(o)&&['title','area','evidence','next','status'].every(key=>typeof o[key]==='string')&&Number.isFinite(o.score))&&
+      data.approvals.every(a=>isRecord(a)&&['title','note','kind','status'].every(key=>typeof a[key]==='string'))&&
+      data.tasks.every(t=>isRecord(t)&&typeof t.title==='string'&&typeof t.sub==='string'&&typeof t.done==='boolean')&&
+      data.decisions.every(d=>isRecord(d)&&['type','title','content','source','createdAt'].every(key=>typeof d[key]==='string')&&Number.isFinite(Date.parse(d.createdAt)))&&
+      data.costs.every(c=>isRecord(c)&&typeof c.venture==='string'&&typeof c.note==='string'&&typeof c.date==='string'&&Number.isFinite(c.amount))&&
+      data.chat.every(m=>isRecord(m)&&typeof m.role==='string'&&typeof m.text==='string')&&
+      typeof data.budgetApproved==='boolean'&&Number.isFinite(data.workflowRuns);
+  }
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const notify=(m)=>{const n=document.getElementById('notice');n.textContent=m;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2600)};
+  const badge=(s)=>`<span class="status ${s==='Pilot planificat'?'pilot':s==='Validació'?'pilot':s==='Pendent d’actiu'?'blocked':'discovery'}">${esc(s)}</span>`;
+  function ventureMarkup(v){return `<div class="venture"><div><div class="venture-name"><span class="venture-mark">${esc(v.icon||'◈')}</span>${esc(v.name)}</div><div class="venture-desc">${esc(v.desc||'Sense descripció')}</div></div><div class="budget-cell"><div class="small-label">Topall proposat</div><div class="value-label">${Number(v.budget||0).toFixed(0)} € / mes</div></div><div class="small-label">${esc(v.link||v.area||'')}</div><div class="status-cell">${badge(v.tag||v.stage||'Exploració')}</div></div>`}
+  function render(){
+    save();
+    const ov=document.getElementById('overviewVentures'),vl=document.getElementById('ventureList'); if(ov)ov.innerHTML=state.ventures.slice(0,3).map(ventureMarkup).join('');if(vl)vl.innerHTML=state.ventures.map(ventureMarkup).join('');
+    const ot=document.getElementById('overviewOpps');if(ot)ot.innerHTML=state.opportunities.slice(0,4).map(o=>`<tr><td><div class="opp-title">${esc(o.title)}</div><div class="opp-meta">${esc(o.evidence)}</div></td><td>${esc(o.area)}</td><td class="score ${o.score>=70?'high':'mid'}">${o.score}/100</td><td>${badge(o.status)}</td></tr>`).join('');
+    const table=document.getElementById('opportunityTable');if(table){const q=(document.getElementById('oppSearch')?.value||'').toLowerCase(),f=document.getElementById('oppFilter')?.value||'Totes';let rows=state.opportunities.filter(o=>(f==='Totes'||o.area===f)&&(!q||(o.title+' '+o.area+' '+o.evidence+' '+o.next).toLowerCase().includes(q)));table.innerHTML=rows.length?rows.map(o=>`<tr><td><div class="opp-title">${esc(o.title)}</div><div class="opp-meta">${esc(o.evidence)}</div></td><td>${esc(o.area)}</td><td class="score ${o.score>=70?'high':'mid'}">${o.score}/100</td><td>${esc(o.evidence)}</td><td>${esc(o.next)}</td><td>${badge(o.status)}</td><td><button class="btn btn-small" data-edit-opportunity="${state.opportunities.indexOf(o)}">Editar</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No hi ha resultats amb aquest filtre.</td></tr>'}
+    const budget=(target)=>{if(!target)return;target.innerHTML=state.ventures.map(v=>{let pct=v.budget?Math.min(100,(v.used||0)/v.budget*100):0;return `<div class="budget-row"><span>${esc(v.name)}</span><strong>${(v.used||0).toFixed(0)} € / ${Number(v.budget||0).toFixed(0)} €</strong></div><div class="progress ${pct>75?'warn':''}"><span style="width:${pct}%"></span></div>`}).join('')};budget(document.getElementById('budgetList'));budget(document.getElementById('financeBudgets'));
+    const al=document.getElementById('approvalList');if(al){const pending=state.approvals.filter(a=>a.status==='pending');al.innerHTML=pending.length?pending.map((a,i)=>`<div class="approval"><div class="approval-icon">⌛</div><div class="approval-main"><div class="approval-title">${esc(a.title)}</div><div class="approval-note">${esc(a.note)}</div><div class="approval-actions"><button class="btn btn-small btn-primary" data-approve="${state.approvals.indexOf(a)}">Aprovar</button><button class="btn btn-small" data-reject="${state.approvals.indexOf(a)}">Rebutjar</button></div></div></div>`).join(''):'<div class="empty">No hi ha aprovacions pendents.</div>';document.getElementById('approvalCount').textContent=`${pending.length} pendents`;document.getElementById('kpiApprovals').textContent=pending.length;document.getElementById('financeApprovalCount').textContent=state.approvals.filter(a=>a.status==='pending'&&a.kind==='pressupost').length}
+    const tasks=document.getElementById('taskList');if(tasks)tasks.innerHTML=state.tasks.map((t,i)=>`<div class="task"><input type="checkbox" class="check" data-task="${i}" ${t.done?'checked':''}><div><div class="task-title">${esc(t.title)}</div><div class="task-sub">${esc(t.sub)}</div></div></div>`).join('');
+    const decisionList=document.getElementById('decisionList');if(decisionList){const entries=[...state.decisions].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));decisionList.innerHTML=entries.length?entries.map(d=>`<article class="approval"><div class="approval-icon">☷</div><div class="approval-main"><div class="approval-title">${esc(d.title)}</div><span class="badge-demo">${esc(d.type)}</span><p class="quiet">${esc(d.content)}</p>${d.source?`<div class="approval-note">Font / evidència: ${esc(d.source)}</div>`:''}<div class="approval-note">${new Date(d.createdAt).toLocaleString('ca-AD',{dateStyle:'medium',timeStyle:'short'})}</div></div></article>`).join(''):'<div class="empty">Encara no hi ha entrades. Registra el primer context, dada, hipòtesi o decisió.</div>'}
+    document.getElementById('kpiVentures').textContent=state.ventures.length;document.getElementById('kpiOpps').textContent=state.opportunities.length;document.getElementById('totalBudget').textContent=state.ventures.reduce((s,v)=>s+Number(v.budget||0),0)+' €';
+    renderChat();
+  }
+  const modal=(title,desc,fields,submitText,handler)=>{const b=document.getElementById('modalBackdrop'),m=document.getElementById('modal');m.innerHTML=`<h2>${title}</h2><p>${desc}</p><form id="modalForm">${fields}<div class="modal-actions"><button type="button" class="btn" id="cancelModal">Cancel·lar</button><button class="btn btn-primary">${submitText}</button></div></form>`;b.classList.add('open');document.getElementById('cancelModal').onclick=()=>b.classList.remove('open');document.getElementById('modalForm').onsubmit=e=>{e.preventDefault();handler(new FormData(e.target));b.classList.remove('open');render()}};
+  const textField=(label,name,placeholder='',type='text')=>`<div class="field"><label>${label}</label><input name="${name}" type="${type}" placeholder="${placeholder}" required></div>`;
+  document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>go(btn.dataset.view)));
+  document.querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>go(btn.dataset.go)));
+  function go(view){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('view-'+view)?.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));const name={overview:'Control Center',conversation:'Conversa',ventures:'Ventures',decisions:'Decisions i evidències',opportunities:'Oportunitats',workflows:'Workflows',finance:'Pressupostos',skills:'Agents & skills',connections:'Connectors'}[view]||view;document.getElementById('crumb').textContent='Estudi / '+name;render();if(view==='workflows')refreshWorkflowData();if(view==='connections')refreshConnections();window.scrollTo(0,0)}
+  const renderChat=()=>{const log=document.getElementById('chatLog');if(!log)return;log.innerHTML=(state.chat||[]).map(m=>`<div class="chat-message ${m.role==='user'?'user':'assistant'}">${m.role==='assistant'&&m.label?`<span class="chat-label ${m.label==='Proposta'?'proposal':''}">${esc(m.label)}</span>`:''}<div class="chat-bubble">${esc(m.text)}</div><div class="chat-meta">${m.role==='user'?'Tu':'Venture OS'}${m.time?' · '+esc(m.time):''}</div></div>`).join('');log.scrollTop=log.scrollHeight};
+  const workflowStatusNode=document.getElementById('workflowStatus');
+  const workflowForm=document.getElementById('validationForm');
+  const workflowSubmit=document.getElementById('runValidation');
+  const workflowRunsNode=document.getElementById('workflowRuns');
+  const workflowAgentNames={ai_coo:'AI COO',venture_manager:'Venture Manager'};
+  const workflowStatusNames={pending:'En cua',running:'En execució',completed:'Completat',failed:'Error',blocked:'Bloquejat',interrupted:'Interromput'};
+  const workflowRecommendationNames={run_experiment:'Executar l’experiment',gather_evidence:'Recollir més evidència',revise_brief:'Revisar el brief'};
+  const workflowList=items=>items?.length?`<ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:'<p class="quiet">Cap element identificat.</p>';
+  function workflowRunMarkup(run){
+    const agents=Object.entries(run.agents||{}).map(([id,status])=>`${esc(workflowAgentNames[id]||id)}: ${esc(workflowStatusNames[status]||status)}`).join(' · ');
+    const estimate=Number(run.reserved_estimate_usd||0).toFixed(4);
+    const actual=run.actual_cost_usd===null?'desconegut':`${Number(run.actual_cost_usd).toFixed(4)} USD`;
+    const timestamp=new Date(run.created_at).toLocaleString('ca-AD',{dateStyle:'medium',timeStyle:'short'});
+    const result=run.result;
+    const analysis=result?.analysis;
+    return `<article class="card section-card"><div class="section-title"><div><h2>${esc(run.inputs?.title||'Execució')}</h2><p>${esc(timestamp)} · ${esc(agents)}</p></div><span class="status ${run.status==='completed'?'pilot':run.status==='failed'||run.status==='blocked'?'blocked':'discovery'}">${esc(workflowStatusNames[run.status]||run.status)}</span></div><p class="quiet">${esc(run.inputs?.problem||'')}</p><p><strong>Client objectiu:</strong> ${esc(run.inputs?.target_customer||'')}</p>${run.inputs?.source_notes?`<details><summary>Material aportat (no verificat independentment)</summary><p class="quiet">${esc(run.inputs.source_notes).replace(/\\n/g,'<br>')}</p></details>`:''}${run.error?`<p class="status blocked">${esc(run.error)}</p>`:''}${analysis?`<h3>Avaluació del Venture Manager</h3><p>${esc(analysis.assessment)}</p><h4>Hipòtesis</h4>${workflowList(analysis.hypotheses)}<h4>Evidència que falta</h4>${workflowList(analysis.evidence_gaps)}<h4>Pròxim experiment</h4><p>${esc(analysis.next_experiment)}</p><p><strong>Recomanació:</strong> ${esc(workflowRecommendationNames[analysis.recommendation]||analysis.recommendation)}</p><p class="footnote">${esc(result.source_policy)} Fonts aportades: no verificades.</p>`:''}<p class="footnote">Reserva màxima estimada: ${esc(estimate)} USD · cost reportat: ${esc(actual)}${result?.model?` · model ${esc(result.model)}`:''}</p></article>`;
+  }
+  async function refreshWorkflowData(){
+    try{
+      const [statusResponse,runsResponse]=await Promise.all([
+        fetch('/api/workflows/status',{cache:'no-store'}),
+        fetch('/api/workflows/runs?limit=20',{cache:'no-store'})
+      ]);
+      const status=await statusResponse.json();
+      const runs=await runsResponse.json();
+      if(!statusResponse.ok)throw new Error(status.error||'No s’ha pogut llegir l’estat del workflow.');
+      if(!runsResponse.ok)throw new Error(runs.error||'No s’ha pogut llegir l’historial local.');
+      if(status.enabled){
+        const remaining=Math.max(0,Number(status.monthly_limit_usd)-Number(status.reserved_estimate_usd));
+        workflowStatusNode.textContent=`Actiu · ${status.orchestrator} → ${status.agent} · skill ${status.skill} · ${status.model_calls} crides a ${status.model}. Reserva màxima ${Number(status.max_call_estimate_usd).toFixed(4)} USD per execució; acumulada ${Number(status.reserved_estimate_usd).toFixed(4)} USD; restant estimat ${remaining.toFixed(4)} USD del pressupost mensual.`;
+      }else{
+        workflowStatusNode.textContent=`Workflow bloquejat: ${status.reason}`;
+      }
+      workflowSubmit.disabled=!status.enabled;
+      workflowRunsNode.innerHTML=runs.runs.length?runs.runs.map(workflowRunMarkup).join(''):'<div class="empty">Encara no s’ha executat aquest workflow.</div>';
+    }catch(error){
+      workflowSubmit.disabled=true;
+      workflowStatusNode.textContent=`Workflow no disponible: ${error.message||'error de connexió.'}`;
+      workflowRunsNode.innerHTML='<div class="empty">No s’ha pogut carregar el registre local.</div>';
+    }
+  }
+  workflowForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(workflowSubmit.disabled)return;
+    workflowSubmit.disabled=true;
+    workflowStatusNode.textContent='En execució: AI COO prepara la delegació i Venture Manager valida el brief. No tanquis aquesta pàgina.';
+    try{
+      const response=await fetch('/api/workflows/opportunity-validation',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(Object.fromEntries(new FormData(workflowForm).entries()))
+      });
+      const result=await response.json();
+      if(!response.ok)throw new Error(result.error||'El workflow no s’ha completat.');
+      workflowForm.reset();
+      notify(`Workflow completat. Reserva ${Number(result.reserved_estimate_usd).toFixed(4)} USD.`);
+    }catch(error){
+      notify(error.message||'El workflow no s’ha completat.');
+    }finally{
+      await refreshWorkflowData();
+    }
+  });
+  function localReply(text){const q=text.toLowerCase();if(/publica|publicar|envia|enviar|contacta|contactar|despesa|compra|contracta|contractar|dada sensible/.test(q))return {label:'Aprovació humana',text:'Puc preparar la proposta i deixar-la llesta per revisar. Per política del Venture OS, no s’envien missatges, no es publica ni es genera cap despesa sense una aprovació humana específica. En aquesta demostració tampoc hi ha cap connexió que pugui executar aquestes accions.'};
+    if(/legal|advocat|alerta/.test(q))return {label:'Context acordat',text:'AI Legal ofereix alertes gratuïtes a advocats andorrans per guanyar visibilitat i confiança professional; no hi ha monetització directa prevista.\n\nFet pendent de verificar: l’usuari indica que el sistema d’alertes està força desenvolupat, però encara no s’ha inspeccionat.\n\nPas concret: revisar-lo sense modificar-lo i preparar una proposta breu per validar amb un grup petit d’advocats. No s’ha contactat ningú.'};
+    if(/forensic|forense/.test(q))return {label:'Pendent d’identificar',text:'AI Forensics és un pilot per avaluar el toolkit existent. Encara no s’ha confirmat el repositori ni la carpeta, així que no n’assumeixo l’accés ni el contingut.\n\nPas concret: indica la ruta o el repositori que vols revisar. Després en podré fer un inventari sense tocar dades reals ni modificar el projecte.'};
+    if(/media|audiovisual|vídeo|video|peça|guió|guio/.test(q))return {label:'Context acordat',text:'AI Media és el primer pilot de producció audiovisual original. Encara no s’han identificat els actius concrets.\n\nPas concret: preparar un brief de la primera peça (públic, tema, format, durada i criteri d’èxit). La producció i qualsevol publicació quedaran pendents de les aprovacions corresponents.'};
+    if(/estat|resum|tres pilots|cartera/.test(q))return {label:'Context acordat',text:'• AI Media: primer pilot de producció audiovisual original; cal definir el brief i identificar actius.\n• AI Legal: revisar el sistema d’alertes i validar la proposta amb un grup petit d’advocats.\n• AI Forensics: pendent que indiquis el repositori o la carpeta.\n\nSón línies de treball acordades; no hi ha cap resultat de mercat verificat en aquesta conversa.'};
+    if(/següent|seguent|pas concret|què faig|que faig|priorit/.test(q))return {label:'Proposta',text:'Proposo començar pel brief d’AI Media, perquè és el primer pilot de producció acordat. Podem definir públic, tema, format, durada i criteri d’èxit en aquesta conversa.\n\nSi prefereixes avançar AI Legal, el pas és revisar l’eina existent sense modificar-la. No iniciaré cap acció externa ni despesa.'};
+    return {label:'Proposta',text:'Puc ajudar a concretar una decisió, un workflow, una hipòtesi o el següent pas d’una venture. De moment només puc respondre amb el context incorporat a aquesta demostració local.\n\nDigues-me si vols treballar AI Media, AI Legal, AI Forensics o una nova oportunitat. Separaré el context acordat de les propostes pendents de validar.'}}
+  let apiStatus={enabled:false,reason:'El servidor local no està disponible.'};
+  async function refreshApiStatus(){const mode=document.getElementById('apiMode'),statusText=document.getElementById('apiStatusText'),note=document.getElementById('chatNote');try{const response=await fetch('/api/status',{cache:'no-store'});if(!response.ok)throw new Error('Status unavailable');apiStatus=await response.json()}catch{apiStatus={enabled:false,reason:'Inicia el servidor local per comprovar la connexió. El xat continuarà en mode demostració.'}}mode.textContent=apiStatus.enabled?'OPENAI API · AMB COST':'MODE LOCAL · DEMOSTRACIÓ';statusText.textContent=apiStatus.enabled?`OpenAI ${apiStatus.model} · estimació conservadora fins a ${apiStatus.max_call_estimate_usd.toFixed(4)} USD/crida.`:apiStatus.reason;note.textContent=apiStatus.enabled?'En enviar, només s’enviarà el missatge actual a OpenAI; no s’hi inclou l’historial ni el registre local. No enviïs informació sensible. El cost real pot variar.':'Les converses es desen en aquest navegador. '+apiStatus.reason+' Les respostes són demostratives.'}
+  async function integrationRequest(url,method='GET',payload){
+    const options={method,cache:'no-store'};
+    if(payload!==undefined){options.headers={'Content-Type':'application/json'};options.body=JSON.stringify(payload)}
+    const response=await fetch(url,options);
+    let result;
+    try{result=await response.json()}catch{throw new Error(`Resposta invàlida del servidor (HTTP ${response.status}).`)}
+    if(!response.ok)throw new Error(result.error||`Error del servidor (HTTP ${response.status}).`);
+    return result;
+  }
+  const gmailBadge=document.getElementById('gmailConnectionBadge');
+  const gmailStatusText=document.getElementById('gmailConnectionStatus');
+  const gmailWorkspace=document.getElementById('gmailWorkspace');
+  const gmailDisconnectButton=document.getElementById('gmailDisconnect');
+  async function refreshConnections(){
+    try{
+      const result=await integrationRequest('/api/connections');
+      const gmail=result.gmail;
+      gmailBadge.textContent=gmail.connected?'Connectat':'Desconnectat';
+      gmailBadge.className=`status ${gmail.connected?'pilot':'discovery'}`;
+      gmailStatusText.textContent=!gmail.configured
+        ?'Falta GOOGLE_OAUTH_CLIENT_ID al .env. Configura un client OAuth d’escriptori i reinicia el servidor.'
+        :gmail.connected?'Compte autoritzat localment. Les dades només es consulten després d’una acció confirmada.'
+        :'Client OAuth configurat; encara falta autoritzar el compte Google.';
+      document.getElementById('gmailConnect').disabled=!gmail.configured;
+      gmailWorkspace.hidden=!gmail.connected;
+      gmailDisconnectButton.hidden=!gmail.connected;
+      renderMcpServers(result.mcp_servers);
+    }catch(error){
+      gmailStatusText.textContent=`No s’ha pogut llegir l’estat local: ${error.message}`;
+      document.getElementById('mcpServerList').textContent='No s’ha pogut llegir el registre local de servidors MCP.';
+    }
+  }
+  document.getElementById('refreshConnections').onclick=refreshConnections;
+  document.getElementById('gmailConnect').onclick=()=>window.open('/api/gmail/oauth/start','_blank','noopener,noreferrer');
+  gmailDisconnectButton.onclick=async()=>{
+    if(!window.confirm('Revocar el token Gmail i eliminar-ne la còpia local?'))return;
+    try{await integrationRequest('/api/gmail/disconnect','POST',{confirm:true});notify('Accés Gmail revocat i token local eliminat.');await refreshConnections()}
+    catch(error){notify(error.message)}
+  };
+  document.getElementById('gmailSearchForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const query=String(new FormData(event.currentTarget).get('query')||'').trim();
+    if(!window.confirm('Aquesta cerca consultarà Gmail i mostrarà localment fins a 10 assumptes, remitents i fragments. No s’enviarà a OpenAI. Continuar?'))return;
+    const target=document.getElementById('gmailSearchResults');target.textContent='Consultant Gmail…';
+    try{
+      const result=await integrationRequest('/api/gmail/search','POST',{query,limit:10,confirm:true});
+      target.innerHTML=result.length?result.map(message=>`<article class="connector-item"><h3>${esc(message.subject)}</h3><p>${esc(message.from)} · ${esc(message.date)}</p><p>${esc(message.snippet)}</p><button class="btn btn-small" data-gmail-read="${esc(message.id)}">Llegir missatge</button></article>`).join(''):'<div class="connector-empty">No s’han trobat missatges.</div>';
+    }catch(error){target.textContent=`Error: ${error.message}`}
+  });
+  document.getElementById('gmailSearchResults').addEventListener('click',async event=>{
+    const button=event.target.closest('[data-gmail-read]');if(!button)return;
+    if(!window.confirm('Llegiràs el cos d’aquest correu. El contingut es mostrarà només en aquesta pàgina local i no s’enviarà a cap model. Continuar?'))return;
+    const target=button.closest('.connector-item');
+    button.disabled=true;button.textContent='Llegint…';
+    try{
+      const message=await integrationRequest('/api/gmail/read','POST',{id:button.dataset.gmailRead,confirm:true});
+      const body=message.body_available?message.body:'No hi ha una part de text pla disponible; no s’han descarregat adjunts.';
+      target.insertAdjacentHTML('beforeend',`<div class="connector-message"><strong>Per a:</strong> ${esc(message.to)}<br><strong>Cos:</strong>\n${esc(body)}${message.truncated?'\n\n[Text truncat a 20.000 caràcters.]':''}</div>`);
+      button.remove();
+    }catch(error){button.disabled=false;button.textContent='Torna-ho a provar';notify(error.message)}
+  });
+  document.getElementById('gmailDraftForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const form=new FormData(event.currentTarget),recipient=String(form.get('recipient')||'').trim(),subject=String(form.get('subject')||'').trim(),body=String(form.get('body')||'');
+    if(!window.confirm(`Crear un esborrany a Gmail per a ${recipient} amb l’assumpte “${subject}”? No s’enviarà. El podràs revisar i enviar manualment des de Gmail.`))return;
+    try{
+      const result=await integrationRequest('/api/gmail/drafts','POST',{recipient,subject,body,confirm:true});
+      event.currentTarget.reset();notify(`Esborrany creat a Gmail (${result.draft_id||'ID no disponible'}). No s’ha enviat.`);
+    }catch(error){notify(error.message)}
+  });
+  function mcpToolMarkup(server,tool){
+    return `<article class="connector-tool"><h4>${esc(tool.name)}</h4><p>${esc(tool.description||'Sense descripció del servidor.')}</p><details><summary>Esquema d’entrada</summary><pre>${esc(JSON.stringify(tool.inputSchema,null,2))}</pre></details><label class="small-label">Arguments JSON</label><textarea data-mcp-args>{}</textarea><button class="btn btn-small btn-primary" data-mcp-call="${esc(tool.name)}" data-mcp-server="${esc(server.id)}" data-mcp-description="${esc(tool.description||'')}">Revisar i executar</button><div data-mcp-result></div></article>`;
+  }
+  function renderMcpServers(servers){
+    const list=document.getElementById('mcpServerList');
+    list.innerHTML=servers.length?servers.map(server=>`<article class="connector-item" data-mcp-item="${esc(server.id)}"><h3>${esc(server.name)}</h3><p>${esc(server.url)} · ${server.has_bearer_token?'Bearer guardat localment':'sense token'}</p><div class="connector-actions"><button class="btn btn-small btn-primary" data-mcp-discover="${esc(server.id)}">Detectar eines</button><button class="btn btn-small" data-mcp-delete="${esc(server.id)}">Eliminar</button></div><div class="connector-tools"></div></article>`).join(''):'<div class="connector-empty">Encara no hi ha servidors MCP desats.</div>';
+  }
+  document.getElementById('mcpServerForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const form=new FormData(event.currentTarget);
+    try{
+      await integrationRequest('/api/mcp/servers','POST',{name:String(form.get('name')||''),url:String(form.get('url')||''),bearer_token:String(form.get('bearer_token')||'')});
+      event.currentTarget.reset();notify('Servidor MCP desat localment. Detecta les eines per iniciar una connexió.');await refreshConnections();
+    }catch(error){notify(error.message)}
+  });
+  document.getElementById('mcpServerList').addEventListener('click',async event=>{
+    const discover=event.target.closest('[data-mcp-discover]');
+    if(discover){
+      discover.disabled=true;discover.textContent='Connectant…';
+      const serverId=discover.dataset.mcpDiscover,item=discover.closest('[data-mcp-item]'),toolsTarget=item.querySelector('.connector-tools');
+      try{
+        const result=await integrationRequest(`/api/mcp/servers/${encodeURIComponent(serverId)}/discover`,'POST',{});
+        toolsTarget.innerHTML=result.tools.length?result.tools.map(tool=>mcpToolMarkup({id:serverId},tool)).join():'<div class="connector-empty">El servidor no anuncia cap eina.</div>';
+        if(result.warning)toolsTarget.insertAdjacentHTML('afterbegin',`<p class="connector-warning">${esc(result.warning)}</p>`);
+      }catch(error){toolsTarget.textContent=`No s’han pogut detectar les eines: ${error.message}`}
+      finally{discover.disabled=false;discover.textContent='Tornar a detectar'}
+      return;
+    }
+    const remove=event.target.closest('[data-mcp-delete]');
+    if(remove){
+      if(!window.confirm('Eliminar la configuració local d’aquest servidor MCP i el seu token? No s’esborraran dades del servei remot.'))return;
+      try{await integrationRequest(`/api/mcp/servers/${encodeURIComponent(remove.dataset.mcpDelete)}`,'DELETE');notify('Configuració MCP local eliminada.');await refreshConnections()}
+      catch(error){notify(error.message)}
+      return;
+    }
+    const call=event.target.closest('[data-mcp-call]');
+    if(!call)return;
+    const tool=call.dataset.mcpCall,description=call.dataset.mcpDescription||'';
+    const editor=call.closest('.connector-tool').querySelector('[data-mcp-args]'),resultNode=call.closest('.connector-tool').querySelector('[data-mcp-result]');
+    let argumentsValue;
+    try{argumentsValue=JSON.parse(editor.value);if(!argumentsValue||Array.isArray(argumentsValue)||typeof argumentsValue!=='object')throw new Error('Els arguments han de ser un objecte JSON.')}
+    catch(error){notify(error.message||'Arguments JSON invàlids.');return}
+    if(!window.confirm(`Executar l’eina MCP “${tool}”? ${description}\n\nLa crida s’enviarà al servidor configurat i pot llegir o modificar dades externes. Revisa els arguments abans d’aprovar.`))return;
+    call.disabled=true;call.textContent='Executant…';resultNode.textContent='La crida s’ha enviat al servidor MCP…';
+    try{
+      const response=await integrationRequest(`/api/mcp/servers/${encodeURIComponent(call.dataset.mcpServer)}/call`,'POST',{name:tool,arguments:argumentsValue,confirm:true});
+      resultNode.innerHTML=`<div class="connector-message">${esc(JSON.stringify(response.result,null,2))}</div>${response.warning?`<p class="connector-warning">${esc(response.warning)}</p>`:''}`;
+    }catch(error){resultNode.textContent=`Error: ${error.message}`}
+    finally{call.disabled=false;call.textContent='Executar de nou'}
+  });
+  refreshConnections();
+  const chatForm=document.getElementById('chatForm');chatForm.addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('chatInput'),text=input.value.trim();if(!text)return;const time=new Date().toLocaleTimeString('ca-AD',{hour:'2-digit',minute:'2-digit'});state.chat.push({role:'user',text,time});input.value='';save();renderChat();const submit=chatForm.querySelector('button[type="submit"]');submit.disabled=true;try{let answer;if(apiStatus.enabled){const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});const result=await response.json();if(!response.ok)throw new Error(result.error||'La crida a OpenAI no s’ha completat.');const cost=result.cost_usd===null?'cost desconegut':`cost ${result.cost_usd.toFixed(4)} USD`;answer={label:`OpenAI · ${cost}`,text:result.text};apiStatus.reserved_estimate_usd+=result.reserved_estimate_usd;refreshApiStatus()}else answer=localReply(text);state.chat.push({...answer,role:'assistant',time:new Date().toLocaleTimeString('ca-AD',{hour:'2-digit',minute:'2-digit'})})}catch(error){state.chat.push({role:'assistant',label:'Error',text:error.message||'La petició no s’ha completat.',time:new Date().toLocaleTimeString('ca-AD',{hour:'2-digit',minute:'2-digit'})})}finally{submit.disabled=false;save();renderChat();input.focus()}});
+  refreshApiStatus();
+  document.querySelectorAll('[data-prompt]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('chatInput').value=button.dataset.prompt;document.getElementById('chatForm').requestSubmit()}));
+  document.getElementById('newVenture').onclick=()=>modal('Afegir venture','Crea un registre local. Això no constitueix ni publica cap empresa.',textField('Nom','name','p. ex. AI Education')+textField('Descripció de la hipòtesi','desc','Quin problema i per a qui?')+textField('Topall mensual proposat (€)','budget','0','number'),'Crear registre',f=>{state.ventures.push({name:f.get('name'),desc:f.get('desc'),budget:Number(f.get('budget')||0),used:0,stage:'Exploració',tag:'Exploració',link:'Hipòtesi pendent de validar.',icon:'◈'});save();notify('Venture afegida al registre local.')});
+  document.getElementById('newOpportunity').onclick=()=>modal('Afegir oportunitat','Registra la idea i el pròxim pas que podria refutar-la.',textField('Títol','title','Quina necessitat has detectat?')+`<div class="field"><label>Venture</label><select name="area">${state.ventures.map(v=>`<option>AI ${v.area||v.name.replace('AI ','')}</option>`).join('')}</select></div>`+textField('Pròxim experiment','next','Quina prova faràs?'),'Afegir al pipeline',f=>{state.opportunities.unshift({title:f.get('title'),area:f.get('area'),score:0,evidence:'Afegida manualment · pendent de validar',next:f.get('next'),status:'Exploració'});save();notify('Oportunitat desada com a hipòtesi.')});
+  document.getElementById('newDecision').onclick=()=>modal('Registrar entrada','Afegeix una nota local al registre cronològic.',`<div class="field"><label>Classificació</label><select name="type"><option>Context acordat</option><option>Dada verificada</option><option>Hipòtesi / proposta</option><option>Decisió humana</option></select></div>`+textField('Assumpte','title','Resum breu')+`<div class="field"><label>Contingut</label><textarea name="content" maxlength="2000" placeholder="Què s’ha acordat, verificat, proposat o decidit?" required></textarea></div><div class="field"><label>Font / evidència (opcional)</label><input name="source" maxlength="500" placeholder="Enllaç, document o referència"></div>`,'Desar al registre',f=>{state.decisions.push({type:f.get('type'),title:String(f.get('title')||'').trim(),content:String(f.get('content')||'').trim(),source:String(f.get('source')||'').trim(),createdAt:new Date().toISOString()});save();notify('Entrada desada al registre local.')});
+  document.getElementById('exportBackup').onclick=()=>{const payload={format:'venture-os-local-backup',version:1,exportedAt:new Date().toISOString(),data:state};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`venture-os-backup-${new Date().toISOString().slice(0,10)}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Còpia local descarregada.')};
+  const importBackup=document.getElementById('importBackup');
+  document.getElementById('importBackupButton').onclick=()=>importBackup.click();
+  importBackup.addEventListener('change',async()=>{
+    const file=importBackup.files?.[0];if(!file)return;
+    try{
+      let text;
+      try{text=await file.text()}catch{notify('No s’ha pogut llegir el fitxer. Les dades actuals no s’han modificat.');return}
+      let backup;
+      try{backup=JSON.parse(text)}catch(error){if(error instanceof SyntaxError){notify('El fitxer no conté JSON vàlid. Les dades actuals no s’han modificat.');return}throw error}
+      if(backup?.format!=='venture-os-local-backup'||backup.version!==1||!isBackupState(backup.data)){notify('Fitxer no vàlid o incompatible. Les dades actuals no s’han modificat.');return}
+      if(!window.confirm('Restaurar aquesta còpia substituirà totes les dades Venture OS d’aquest navegador. Vols continuar?'))return;
+      const previousState=state;state=backup.data;
+      try{save()}catch{state=previousState;notify('No s’ha pogut desar la còpia al navegador. Les dades actuals s’han conservat.');return}
+      render();notify('Còpia restaurada en aquest navegador.');
+    }finally{importBackup.value=''}
+  });
+  document.getElementById('editBudget').onclick=()=>modal('Proposar topalls','Editar el registre no autoritza la despesa. Cal aprovar el pressupost després.',state.ventures.map((v,i)=>textField(`${esc(v.name)} (€ / mes)`,'b'+i,String(v.budget),'number')).join(''),'Desar proposta',f=>{state.ventures.forEach((v,i)=>v.budget=Number(f.get('b'+i)||0));state.budgetApproved=false;const a=state.approvals.find(x=>x.kind==='pressupost');if(a){a.status='pending';a.note='Topalls revisats · total '+state.ventures.reduce((s,v)=>s+v.budget,0)+' € / mes'}else state.approvals.unshift({title:'Aprovar topalls mensuals proposats',note:'Total '+state.ventures.reduce((s,v)=>s+v.budget,0)+' € / mes',kind:'pressupost',status:'pending'});save();notify('Proposta desada; encara no hi ha pressupost autoritzat.')});
+  document.getElementById('newCost').onclick=()=>modal('Registrar un cost','Registre manual per a traçabilitat. No crea una transacció.',`<div class="field"><label>Venture</label><select name="venture">${state.ventures.map(v=>`<option>${esc(v.name)}</option>`).join('')}</select></div>`+textField('Import (€)','amount','0.00','number')+textField('Concepte','note','Què s’ha pagat?'),'Registrar',f=>{const amount=Number(f.get('amount')||0),v=state.ventures.find(x=>x.name===f.get('venture'));state.costs.push({amount,note:f.get('note'),venture:v.name,date:new Date().toISOString()});v.used=(v.used||0)+amount;save();notify('Cost registrat localment.')});
+  document.addEventListener('click',e=>{const edit=e.target.closest('[data-edit-opportunity]');if(!edit)return;const index=Number(edit.dataset.editOpportunity),opportunity=state.opportunities[index];if(!opportunity)return;const areas=[...new Set([...state.ventures.map(v=>'AI '+(v.area||v.name.replace('AI ',''))),opportunity.area])],statuses=[...new Set(['Exploració','Validació','Pendent d’actiu','Pilot planificat',opportunity.status])];modal('Editar oportunitat','Actualitza la hipòtesi, l’evidència o el pròxim experiment. Els canvis només es desen en aquest navegador.',`<div class="field"><label>Títol</label><input name="title" value="${esc(opportunity.title)}" maxlength="180" required></div><div class="field"><label>Venture</label><select name="area">${areas.map(area=>`<option value="${esc(area)}" ${area===opportunity.area?'selected':''}>${esc(area)}</option>`).join('')}</select></div><div class="field"><label>Puntuació orientativa (0–100)</label><input name="score" type="number" min="0" max="100" step="1" value="${Number(opportunity.score)}" required></div><div class="field"><label>Evidència / font</label><textarea name="evidence" maxlength="1000" required>${esc(opportunity.evidence)}</textarea></div><div class="field"><label>Pròxim experiment</label><textarea name="next" maxlength="1000" required>${esc(opportunity.next)}</textarea></div><div class="field"><label>Estat</label><select name="status">${statuses.map(status=>`<option ${status===opportunity.status?'selected':''}>${esc(status)}</option>`).join('')}</select></div>`,'Desar canvis',f=>{const score=Number(f.get('score'));if(!Number.isInteger(score)||score<0||score>100){notify('La puntuació ha d’estar entre 0 i 100.');return}state.opportunities[index]={...opportunity,title:String(f.get('title')).trim(),area:f.get('area'),score,evidence:String(f.get('evidence')).trim(),next:String(f.get('next')).trim(),status:f.get('status')};save();notify('Oportunitat actualitzada localment.')})});
+  document.getElementById('helpBtn').onclick=()=>notify('El workflow de validació fa crides reals a OpenAI i desa els resultats al registre local.');
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-approve]');const r=e.target.closest('[data-reject]');if(a){const item=state.approvals[Number(a.dataset.approve)];item.status='approved';item.resolvedAt=new Date().toISOString();if(item.kind==='pressupost')state.budgetApproved=true;save();render();notify('Aprovació registrada en aquest prototip.')}if(r){state.approvals[Number(r.dataset.reject)].status='rejected';save();render();notify('Acció rebutjada; no s’executarà.')}});
+  document.addEventListener('change',e=>{if(e.target.matches('[data-task]')){state.tasks[Number(e.target.dataset.task)].done=e.target.checked;save();render()} });
+  document.getElementById('oppSearch').addEventListener('input',render);document.getElementById('oppFilter').addEventListener('change',render);
+  document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')e.currentTarget.classList.remove('open')});
+  render();refreshWorkflowData();
+})();
+</script>
+</body>
+</html>
